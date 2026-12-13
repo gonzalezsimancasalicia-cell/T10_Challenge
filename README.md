@@ -127,7 +127,7 @@ git switch Develop
 ### 2. Crear un entorno virtual
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
 ### 3. Activar el entorno virtual
@@ -135,13 +135,19 @@ python -m venv venv
 **Windows (PowerShell):**
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows (Git Bash):**
+
+```bash
+source .venv/Scripts/activate
 ```
 
 **Linux o macOS:**
 
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ### 4. Instalar las dependencias
@@ -160,7 +166,7 @@ Crear una copia del archivo `.env.example` con el nombre `.env`.
 Copy-Item .env.example .env
 ```
 
-**Linux o macOS:**
+**Git Bash, Linux o macOS:**
 
 ```bash
 cp .env.example .env
@@ -183,9 +189,7 @@ Completar el archivo `.env` con las claves personales de las API necesarias.
 
 ## 🚀 Ejecución
 
-Los notebooks se encuentran dentro de la carpeta `TC_01_Movies/`.
-
-Se debe utilizar dicha carpeta como directorio de trabajo, seleccionar el entorno virtual creado anteriormente como kernel de Python y ejecutar los notebooks en el siguiente orden:
+Los notebooks se encuentran en la raíz del repositorio. Hay que seleccionar el entorno virtual `.venv` como kernel de Python y ejecutar los notebooks en el siguiente orden:
 
 | Orden | Notebook | Objetivo | Archivo generado |
 |:---:|---|---|---|
@@ -197,7 +201,7 @@ Se debe utilizar dicha carpeta como directorio de trabajo, seleccionar el entorn
 Los archivos CSV generados se almacenan en:
 
 ```text
-TC_01_Movies/data/processed/
+data/processed/
 ```
 
 ## 📊 Resultados principales
@@ -232,7 +236,11 @@ TC_01_Movies/data/processed/
 
 ### D · Generación de sinopsis mediante Gemini
 
-- Se implementó y probó la generación de sinopsis breves en español a partir de las descripciones originales en inglés, facilitando la adaptación del catálogo al público hispanohablante.
+- Se generó con `gemini-3.5-flash-lite` una sinopsis en español de máximo dos frases (`overview_es`) para las **10 películas** de `movies10.csv`, guardadas en `data/processed/movies10_es.csv`.
+
+- Si una película no tiene sinopsis, no se llama a la API. Ante errores temporales de Gemini (503 o 429) la llamada se reintenta con esperas crecientes.
+
+- La Parte 4A (bonus) no se realizó.
 
 ## 💡 Conclusiones
 
